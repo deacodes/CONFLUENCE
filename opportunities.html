@@ -556,7 +556,7 @@
         }
 
         .item:hover {
-            background: var(rgba(165, 188, 214,0.5))
+            background: var(rgba(165, 188, 214, 0.5))
         }
 
         .arrow {
@@ -582,33 +582,277 @@
                 padding: 42px 0 55px
             }
         }
-    
-/* Shared Confluence navigation */
-header.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 48px));margin:0 auto}
-header.topbar .brand{display:block;color:var(--red);font:20px var(--serif);text-decoration:none;line-height:1}
-header.topbar .nav{display:flex;align-items:center;gap:27px}
-header.topbar .nav a{color:var(--ink);text-decoration:none;font:11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
-header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cream);border-radius:30px}
-header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
-@media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
+
+        /* Shared Confluence navigation */
+        header.topbar {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto
+        }
+
+        header.topbar .brand {
+            display: block;
+            color: var(--red);
+            font: 20px var(--serif);
+            text-decoration: none;
+            line-height: 1
+        }
+
+        header.topbar .nav {
+            display: flex;
+            align-items: center;
+            gap: 27px
+        }
+
+        header.topbar .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font: 11px/1.2 var(--sans);
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        header.topbar .nav a.join {
+            padding: 10px 16px;
+            background: var(--red);
+            color: var(--cream);
+            border-radius: 30px
+        }
+
+        header.topbar .menu {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--red);
+            font-size: 25px;
+            line-height: 1;
+            padding: 6px;
+            cursor: pointer
+        }
+
+        @media(max-width:760px) {
+            header.topbar {
+                width: calc(100% - 32px);
+                height: 66px
+            }
+
+            header.topbar .menu {
+                display: block
+            }
+
+            header.topbar .nav {
+                display: none;
+                position: absolute;
+                z-index: 20;
+                top: 66px;
+                left: 0;
+                right: 0;
+                padding: 20px 24px;
+                background: var(--cream);
+                border-bottom: 1px solid #4a2e27;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px
+            }
+
+            header.topbar .nav.open {
+                display: flex
+            }
+
+            header.topbar .nav a {
+                font-size: 11px
+            }
+        }
 
 
-.load-state{padding:28px 12px;border-top:1px solid #4a2e2750;color:var(--soil);font-size:13px}.load-state button{margin-left:8px;border:0;background:var(--red);color:var(--cream);padding:8px 12px;cursor:pointer}.mark-image{width:100%;height:100%;object-fit:cover}.mark-letters{font:26px var(--serif)}.item-copy{display:block}.priority{display:inline-flex}.tag.sample{display:none}.tag{display:inline-flex;align-items:center;gap:5px}.tag .ph{font-size:12px}.pill .ph{font-size:16px;vertical-align:-3px;margin-right:5px}.status-pill{position:absolute;left:12px;top:-15px;z-index:2;display:inline-flex;align-items:center;gap:7px;max-width:calc(100% - 36px);padding:7px 11px;border:1px solid currentColor;border-radius:2px 18px 3px 18px;font:9px/1.15 var(--sans);letter-spacing:.04em;text-transform:uppercase}.status-copy{display:grid;gap:3px}.status-count{font-size:8px;text-transform:none;letter-spacing:0}.status-count[hidden]{display:none}.status-pill.open{background:#2f7044;color:#fffdf6;border-color:#2f7044}.status-pill.soon{background:#e7c55a;color:#4d0e12;border-color:#d0ad3e}.status-pill.urgent{background:var(--red);color:var(--cream);border-color:var(--red)}.status-pill.unknown,.status-pill.closed,.status-pill.ended{background:#d5d1c8;color:#514c44;border-color:#b8b2a7}.status-pill.underway{background:#7292b6;color:#231815;border-color:#6384a9}.item{position:relative}.item .priority{margin-top:0}.arrow .ph{font-size:18px}
+        .load-state {
+            padding: 28px 12px;
+            border-top: 1px solid #4a2e2750;
+            color: var(--soil);
+            font-size: 13px
+        }
 
-</style>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+        .load-state button {
+            margin-left: 8px;
+            border: 0;
+            background: var(--red);
+            color: var(--cream);
+            padding: 8px 12px;
+            cursor: pointer
+        }
+
+        .mark-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+            background: #f3e8cf
+        }
+
+        .mark-letters {
+            font: 26px var(--serif)
+        }
+
+        .item-copy {
+            display: block
+        }
+
+        .priority {
+            display: inline-flex
+        }
+
+        .tag.sample {
+            display: none
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .tag .ph {
+            font-size: 12px
+        }
+
+        .pill .ph {
+            font-size: 16px;
+            vertical-align: -3px;
+            margin-right: 5px
+        }
+
+        .status-pill {
+            position: absolute;
+            left: 12px;
+            top: -15px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: calc(100% - 36px);
+            padding: 7px 11px;
+            border: 1px solid currentColor;
+            border-radius: 2px 18px 3px 18px;
+            font: 9px/1.15 var(--sans);
+            letter-spacing: .04em;
+            text-transform: uppercase
+        }
+
+        .status-copy {
+            display: grid;
+            gap: 3px
+        }
+
+        .status-count {
+            font-size: 8px;
+            text-transform: none;
+            letter-spacing: 0
+        }
+
+        .status-count[hidden] {
+            display: none
+        }
+
+        .status-pill.open {
+            background: #2f7044;
+            color: #fffdf6;
+            border-color: #2f7044
+        }
+
+        .status-pill.soon {
+            background: #e7c55a;
+            color: #4d0e12;
+            border-color: #d0ad3e
+        }
+
+        .status-pill.urgent {
+            background: var(--red);
+            color: var(--cream);
+            border-color: var(--red)
+        }
+
+        .status-pill.unknown,
+        .status-pill.closed,
+        .status-pill.ended {
+            background: #d5d1c8;
+            color: #514c44;
+            border-color: #b8b2a7
+        }
+
+        .status-pill.underway {
+            background: #7292b6;
+            color: #231815;
+            border-color: #6384a9
+        }
+
+        .item {
+            position: relative
+        }
+
+        .item .priority {
+            margin-top: 0
+        }
+
+        .arrow .ph {
+            font-size: 18px
+        }
+
+        /* Keep each competition mark inside its own tidy square frame. */
+        .item {
+            grid-template-columns: 70px minmax(200px, .85fr) minmax(300px, 1.25fr) 42px
+        }
+
+        .mark {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            overflow: hidden;
+            border-radius: 7px;
+            box-sizing: border-box
+        }
+
+        .mark-image {
+            object-fit: contain;
+            border-radius: inherit
+        }
+
+        @media(max-width:650px) {
+            .item {
+                grid-template-columns: 58px minmax(0, 1fr) 34px
+            }
+
+            .mark {
+                width: 58px;
+                height: 58px;
+                min-width: 58px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 </head>
 
 <body>
-    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="index.html#community">Join the community</a></nav></header>
+    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button
+            class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a
+                href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a
+                href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a
+                href="index.html#about">About</a><a class="join" href="index.html#community">Join the community</a>
+        </nav>
+    </header>
     <main>
         <section class="hero">
             <div class="hero-panel wrap">
                 <h1>find your<em>next opportunity.</em></h1>
                 <p>Discover debate tournaments, speaking championships, and intellectual opportunities for young people
                     in India and around the world.</p>
-                <div class="hero-actions"><a class="pill primary" href="competitions.html"><i class="ph ph-database" aria-hidden="true"></i> Explore the database</a><a
-                        class="pill" href="#preview"><i class="ph ph-trophy" aria-hidden="true"></i> See featured competitions</a></div>
+                <div class="hero-actions"><a class="pill primary" href="competitions.html"><i class="ph ph-database"
+                            aria-hidden="true"></i> Explore the database</a><a class="pill" href="#preview"><i
+                            class="ph ph-trophy" aria-hidden="true"></i> See featured competitions</a></div>
             </div>
         </section>
         <section class="preview wrap" id="preview">
@@ -618,8 +862,11 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                     <p>A few opportunities to get you started. Open any listing to see all its details.</p>
                 </div><span class="preview-count" id="previewCount">Updating from sheet</span>
             </div>
-            <div class="list" id="competitionPreview"><div class="load-state" role="status">Loading competitions from the sheet…</div></div>
-            <div class="view-all"><a class="pill" href="competitions.html"><i class="ph ph-arrow-right" aria-hidden="true"></i> View all competitions</a></div>
+            <div class="list" id="competitionPreview">
+                <div class="load-state" role="status">Loading competitions from the sheet…</div>
+            </div>
+            <div class="view-all"><a class="pill" href="competitions.html"><i class="ph ph-arrow-right"
+                        aria-hidden="true"></i> View all competitions</a></div>
         </section>
     </main>
     <footer>
@@ -633,20 +880,20 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
     </footer>
     <script src="assets/competitions.js"></script>
     <script>
-      const preview=document.querySelector('#competitionPreview');
-      const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      const tagIcons={location:'ph-map-pin',type:'ph-microphone-stage',format:'ph-scales',entry:'ph-users-three',level:'ph-graduation-cap'};const tag=(kind,label,value)=>value?`<span class="tag ${kind}"><i class="ph ${tagIcons[kind]}" aria-hidden="true"></i><span>${label} · ${esc(value)}</span></span>`:'';
-      function render(rows){
-        document.querySelector('#previewCount').textContent=`Showing ${Math.min(6,rows.length)} of ${rows.length}`;if(!rows.length){preview.innerHTML='<div class="load-state">No competitions are currently listed.</div>';return}
-        preview.innerHTML=rows.slice(0,6).map(c=>{
-          const initials=(c.name.match(/\b[\p{L}\d]/gu)||[]).slice(0,2).join('').toUpperCase()||'CO';
-          const mark=c.logo?`<img class="mark-image" src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy">`:`<span class="mark-letters">${esc(initials)}</span>`;
-          const categories=(c.categories||c.eligibility);
-          return `<a class="item" href="${ConfluenceCompetitions.link(c)}"><span class="mark">${mark}</span><span class="item-copy"><span class="item-title">${esc(c.name)}</span><span class="item-org">${esc(c.organiser||'Organiser not listed')}</span></span><span class="tags">${tag('location','Location',c.location)}${tag('type','Type',c.type)}${tag('format','Format',c.format)}${tag('entry','Entry',c.participation)}${tag('level','Eligibility',categories)}</span><span class="arrow" aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span></a>`;
-        }).join('');
-      }
-      async function refreshPreview(){preview.innerHTML='<div class="load-state" role="status">Loading competitions from the sheet…</div>';try{render(await ConfluenceCompetitions.load())}catch(error){preview.innerHTML='<div class="load-state error" role="alert">Competition data could not be loaded. Check your connection and try again. <button id="retryPreview" type="button">Retry</button></div>';document.querySelector('#retryPreview').addEventListener('click',refreshPreview)}}
-      refreshPreview();setInterval(refreshPreview,300000);
+        const preview = document.querySelector('#competitionPreview');
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const tagIcons = { location: 'ph-map-pin', type: 'ph-microphone-stage', format: 'ph-scales', entry: 'ph-users-three', level: 'ph-graduation-cap' }; const tag = (kind, label, value) => value ? `<span class="tag ${kind}"><i class="ph ${tagIcons[kind]}" aria-hidden="true"></i><span>${label} · ${esc(value)}</span></span>` : '';
+        function render(rows) {
+            document.querySelector('#previewCount').textContent = `Showing ${Math.min(6, rows.length)} of ${rows.length}`; if (!rows.length) { preview.innerHTML = '<div class="load-state">No competitions are currently listed.</div>'; return }
+            preview.innerHTML = rows.slice(0, 6).map(c => {
+                const initials = (c.name.match(/\b[\p{L}\d]/gu) || []).slice(0, 2).join('').toUpperCase() || 'CO';
+                const mark = c.logo ? `<img class="mark-image" src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy">` : `<span class="mark-letters">${esc(initials)}</span>`;
+                const categories = (c.categories || c.eligibility);
+                return `<a class="item" href="${ConfluenceCompetitions.link(c)}"><span class="mark">${mark}</span><span class="item-copy"><span class="item-title">${esc(c.name)}</span><span class="item-org">${esc(c.organiser || 'Organiser not listed')}</span></span><span class="tags">${tag('location', 'Location', c.location)}${tag('type', 'Type', c.type)}${tag('format', 'Format', c.format)}${tag('entry', 'Entry', c.participation)}${tag('level', 'Eligibility', categories)}</span><span class="arrow" aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span></a>`;
+            }).join('');
+        }
+        async function refreshPreview() { preview.innerHTML = '<div class="load-state" role="status">Loading competitions from the sheet…</div>'; try { render(await ConfluenceCompetitions.load()) } catch (error) { preview.innerHTML = '<div class="load-state error" role="alert">Competition data could not be loaded. Check your connection and try again. <button id="retryPreview" type="button">Retry</button></div>'; document.querySelector('#retryPreview').addEventListener('click', refreshPreview) } }
+        refreshPreview(); setInterval(refreshPreview, 300000);
     </script>
 </body>
 
