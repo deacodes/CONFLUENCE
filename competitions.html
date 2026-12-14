@@ -92,7 +92,7 @@
 
     .hero {
       text-align: left;
-      padding: 68px 0 82px
+      padding: 34px 0 36px
     }
 
     .hero .title {
@@ -205,7 +205,7 @@
       color: var(--red)
     }
 
-    .searchbox svg {
+    .searchbox .ph {
       width: 21px;
       flex: none
     }
@@ -333,6 +333,7 @@
     }
 
     .listing {
+      position:relative;
       display: grid;
       grid-template-columns: 122px minmax(200px, 1.05fr) minmax(230px, 1.25fr) 150px;
       gap: 22px;
@@ -755,6 +756,7 @@
     }
 
     .listing {
+      position:relative;
       display: grid;
       grid-template-columns: 104px minmax(240px, .8fr) minmax(280px, 1.2fr) 48px;
       gap: 24px;
@@ -942,7 +944,7 @@
       display: grid;
       grid-template-columns: 230px minmax(0, 1fr);
       gap: 40px;
-      padding: 26px 0 75px
+      padding: 8px 0 75px
     }
 
     .filter-panel {
@@ -1329,7 +1331,7 @@
         padding: 36px 0 52px
       }
     }
-  
+
 /* Shared Confluence navigation */
 header.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 48px));margin:0 auto}
 header.topbar .brand{display:block;color:var(--red);font:20px var(--serif);text-decoration:none;line-height:1}
@@ -1339,7 +1341,39 @@ header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cr
 header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
 @media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
 
+  .poster-image{width:100%;height:100%;object-fit:cover}.poster:has(.poster-image){padding:0;overflow:hidden}.empty[hidden]{display:none!important}
+  .filterbar label .filter-label{display:flex;align-items:center;gap:6px}.filterbar label .ph{font-size:15px;color:var(--red)}
+  .status-pill{position:absolute;top:-14px;left:18px;z-index:2;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 40px);white-space:nowrap;padding:6px 10px;border:1px solid currentColor;border-radius:2px 18px 3px 18px;font:9px/1.15 var(--sans);letter-spacing:.04em;text-transform:uppercase}.status-copy{display:flex;align-items:center;gap:5px}.status-count{font-size:8px;text-transform:uppercase;letter-spacing:.04em}.status-separator{font-size:10px;line-height:1}.status-count[hidden]{display:none}.status-pill.open{background:#2f7044;color:#fffdf6;border-color:#2f7044}.status-pill.soon{background:#e7c55a;color:#4d0e12;border-color:#d0ad3e}.status-pill.urgent{background:var(--red);color:var(--cream);border-color:var(--red)}.status-pill.unknown,.status-pill.closed,.status-pill.ended{background:#d5d1c8;color:#514c44;border-color:#b8b2a7}.status-pill.underway{background:#7292b6;color:#231815;border-color:#6384a9}.tag{display:inline-flex;align-items:center;gap:5px}.tag .ph{font-size:13px}.arrow .ph{font-size:18px}.priority.status-pill{margin:0;width:auto}.status-pill .status-icon{font-size:12px;flex:none}.listing-main{align-self:center}
+  @media(max-width:650px){.status-pill{left:2px;max-width:calc(100% - 8px)}}
+
+  /* Keep the search and results grouped, and give each listing room to breathe. */
+  .database{align-items:start;padding-top:18px}
+  .results-main{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;min-width:0}
+  .search-row{width:min(100%,620px);margin:0 0 24px}
+  .searchbox{min-height:52px;padding:0 16px;background:#f3e8cf!important;border:1px solid #b69e80;border-radius:4px 18px 4px 18px;gap:10px;box-shadow:0 2px 0 #4a2e2710}
+  .searchbox .ph{font-size:19px;color:var(--soil)}
+  .searchbox input{font-size:14px}
+  .filter-panel{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#4d0e1266 transparent}
+  .results{margin:0;padding:0}
+  .results-top{margin:0 0 30px}
+  .listing{padding:50px 18px 34px;margin:0}
+  .listing:last-child{border-bottom:1px solid #4a2e2750}
+  .status-pill{top:10px;left:18px}
+  @media(max-width:850px){
+    .database{padding-top:14px}
+    .listing{padding:48px 12px 28px}
+    .status-pill{left:12px}
+  }
+  @media(max-width:650px){
+    .database{padding-top:12px}
+    .search-row{width:100%;margin-bottom:20px}
+    .filter-panel{position:static;max-height:none;overflow:visible}
+    .results-top{margin-bottom:26px}
+    .listing{padding:48px 6px 25px;margin:0}
+    .status-pill{left:6px;max-width:calc(100% - 18px)}
+  }
 </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 </head>
 
 <body>
@@ -1348,153 +1382,34 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
     <section class="hero">
       <div class="hero-panel wrap">
         <h1 class="title">all current <em>competitions.</em></h1>
-        <p>Search the Confluence database and filter by format, location, participation, and eligibility.</p>
+        <p>Search the live Confluence sheet, then narrow opportunities by format, location, participation, age, and more.</p>
       </div>
     </section>
     <section class="database wrap" id="results">
       <aside class="filter-panel">
         <h2>Filter competitions</h2>
         <div class="filterbar" id="filters">
-          <label>Format<select data-filter="format">
-              <option value="">All formats</option>
-              <option>WSDC</option>
-              <option>British Parliamentary</option>
-              <option>Asian Parliamentary</option>
-              <option>Individual Speaking</option>
-            </select></label>
-          <label>Location<select data-filter="location">
-              <option value="">Any location</option>
-              <option>India</option>
-              <option>Online</option>
-            </select></label>
-          <label>Participation<select data-filter="participation">
-              <option value="">Any type</option>
-              <option>Team</option>
-              <option>Individual</option>
-            </select></label>
-          <label>Eligibility<select data-filter="eligibility">
-              <option value="">All levels</option>
-              <option>High School</option>
-              <option>Open</option>
-            </select></label>
-          <label>Competition type<select data-filter="type">
-              <option value="">All types</option>
-              <option>Parliamentary debating</option>
-              <option>Individual speaking</option>
-              <option>Both</option>
-            </select></label>
-          <label>Event mode<select data-filter="mode">
-              <option value="">Online or in person</option>
-              <option>Online</option>
-              <option>In person</option>
-            </select></label>
-          <label>Category<select data-filter="category">
-              <option value="">All categories</option>
-              <option>Junior</option>
-              <option>Senior</option>
-              <option>Novice</option>
-              <option>Open</option>
-            </select></label>
-          <label>Fee<select data-filter="cost">
-              <option value="">Any fee</option>
-              <option>Free</option>
-              <option>Paid</option>
-            </select></label>
-          <label>Selection process<select data-filter="selection">
-              <option value="">Any process</option>
-              <option>Open registration</option>
-              <option>Audition round</option>
-            </select></label>
-          <div class="filter-actions"><span class="result-count" id="filterCount" aria-live="polite">6
-              competitions</span><button class="clear" id="clearFilters" type="button">Clear filters</button></div>
+          <label><span class="filter-label"><i class="ph ph-scales" aria-hidden="true"></i> Format</span><select data-filter="format"><option value="">All formats</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-map-pin" aria-hidden="true"></i> Location</span><select data-filter="location"><option value="">Any location</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-users-three" aria-hidden="true"></i> Participation</span><select data-filter="participation"><option value="">Any type</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-graduation-cap" aria-hidden="true"></i> Eligibility</span><select data-filter="eligibility"><option value="">All levels</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-microphone-stage" aria-hidden="true"></i> Competition type</span><select data-filter="type"><option value="">All types</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-globe-hemisphere-west" aria-hidden="true"></i> Event mode</span><select data-filter="mode"><option value="">Online or in person</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-tag" aria-hidden="true"></i> Category</span><select data-filter="category"><option value="">All categories</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-currency-circle-dollar" aria-hidden="true"></i> Fee</span><select data-filter="cost"><option value="">Any fee</option><option>Free</option><option>Paid</option></select></label>
+          <label><span class="filter-label"><i class="ph ph-list-checks" aria-hidden="true"></i> Selection process</span><select data-filter="selection"><option value="">Any process</option></select></label>
+          <div class="filter-actions"><span class="result-count" id="filterCount" aria-live="polite">Loading…</span><button class="clear" id="clearFilters" type="button">Clear filters</button></div>
         </div>
       </aside>
       <div class="results-main">
-        <div class="search-row"><label class="searchbox"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.6" stroke="currentColor" stroke-width="1.8" />
-              <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg><input id="searchInput" type="search"
+        <div class="search-row"><label class="searchbox"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search"
               placeholder="Search competitions, organisers, formats, or places…"
               aria-label="Search competitions"></label><button class="filter-toggle" id="filterToggle"
-            aria-expanded="false">Filters +</button></div>
+            aria-expanded="false"><i class="ph ph-funnel-simple" aria-hidden="true"></i> Filters +</button></div>
         <section class="results" id="resultList">
-          <div class="results-top">
-            <div>
-              <h2>Upcoming competitions</h2>
-              <p>Browse current opportunities and check each organiser’s official details.</p>
-            </div><label class="sort">Sort by<select id="sortSelect">
-                <option value="deadline">Deadline</option>
-                <option value="date">Competition date</option>
-              </select></label>
-          </div>
-          <a class="listing" href="competition.html?id=confluence-open" data-type="Parliamentary debating"
-            data-mode="In person" data-category="Senior" data-cost="Paid" data-selection="Open registration"
-            data-name="Confluence Open Parliamentary Invitational" data-organiser="Confluence Society"
-            data-format="WSDC" data-location="India" data-participation="Team" data-eligibility="High School"
-            data-deadline="2027-02-28" data-date="2027-03-15"><span class="poster"
-              aria-label="Illustrative competition logo">CO<small>’27</small></span><span class="listing-main"><span
-                class="listing-name">Confluence Open Parliamentary Invitational</span><span class="organiser">Confluence
-                Society</span><span class="priority" data-deadline="2026-12-12" data-open="true"></span></span><span
-              class="listing-extra"><span class="tags"><span class="tag">New Delhi, India</span><span
-                  class="tag">WSDC</span><span class="tag">Team debate</span><span class="tag">High school</span><span
-                  class="tag">Illustrative mock</span></span></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="listing" href="competition.html?id=south-asia-speakers" data-type="Individual speaking"
-            data-mode="Online" data-category="Open" data-cost="Free" data-selection="Audition round"
-            data-name="South Asia Youth Speakers’ Cup" data-organiser="Youth Oratory Collective"
-            data-format="Individual Speaking" data-location="Online" data-participation="Individual"
-            data-eligibility="Open" data-deadline="2027-03-25" data-date="2027-04-10"><span class="poster"
-              aria-label="Illustrative competition logo">SA<small>’27</small></span><span class="listing-main"><span
-                class="listing-name">South Asia Youth Speakers’ Cup</span><span class="organiser">Youth Oratory
-                Collective</span><span class="priority" data-deadline="2027-03-25" data-open="true"></span></span><span
-              class="listing-extra"><span class="tags"><span class="tag">Online</span><span class="tag">Individual
-                  speaking</span><span class="tag">Open category</span><span class="tag">Illustrative
-                  mock</span></span></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="listing" href="competition.html?id=western-schools" data-type="Parliamentary debating"
-            data-mode="In person" data-category="Novice" data-cost="Paid" data-selection="Open registration"
-            data-name="Western Schools Debate Open" data-organiser="Western Debate Union"
-            data-format="British Parliamentary" data-location="India" data-participation="Team"
-            data-eligibility="High School" data-deadline="2027-04-08" data-date="2027-04-22"><span
-              class="poster">WS</span><span class="listing-main"><span class="listing-name">Western Schools Debate
-                Open</span><span class="organiser">Western Debate Union</span><span class="priority"
-                data-deadline="2027-04-08" data-open="true"></span><span class="location">Mumbai, India · In
-                person</span></span><span class="listing-extra"><span class="tags"><span class="tag">India</span><span
-                  class="tag">BP</span><span class="tag">Team</span><span class="tag">Novice</span><span
-                  class="tag">Illustrative mock</span></span></span><span class="arrow">↗</span></a>
-          <a class="listing" href="competition.html?id=young-orators" data-type="Individual speaking"
-            data-mode="In person" data-category="Junior" data-cost="Paid" data-selection="Audition round"
-            data-name="Young Orators’ National Challenge" data-organiser="National Schools Forum"
-            data-format="Individual Speaking" data-location="India" data-participation="Individual"
-            data-eligibility="High School" data-deadline="2027-04-16" data-date="2027-04-30"><span
-              class="poster">YO</span><span class="listing-main"><span class="listing-name">Young Orators’ National
-                Challenge</span><span class="organiser">National Schools Forum</span><span class="priority"
-                data-deadline="2027-04-16" data-open="true"></span><span class="location">New Delhi, India · In
-                person</span></span><span class="listing-extra"><span class="tags"><span class="tag">Delhi</span><span
-                  class="tag">Speaking</span><span class="tag">Individual</span><span class="tag">Junior</span><span
-                  class="tag">Illustrative mock</span></span></span><span class="arrow">↗</span></a>
-          <a class="listing" href="competition.html?id=asia-parliamentary" data-type="Parliamentary debating"
-            data-mode="Online" data-category="Open" data-cost="Free" data-selection="Open registration"
-            data-name="Asia Parliamentary Invitational" data-organiser="Asia Schools Debate Network"
-            data-format="Asian Parliamentary" data-location="Online" data-participation="Team" data-eligibility="Open"
-            data-deadline="2027-05-02" data-date="2027-05-16"><span class="poster">AP</span><span
-              class="listing-main"><span class="listing-name">Asia Parliamentary Invitational</span><span
-                class="organiser">Asia Schools Debate Network</span><span class="priority" data-deadline="2027-05-02"
-                data-open="true"></span><span class="location">Online · Asia</span></span><span
-              class="listing-extra"><span class="tags"><span class="tag">Online</span><span class="tag">Asian
-                  Parliamentary</span><span class="tag">Team</span><span class="tag">Open</span><span
-                  class="tag">Illustrative mock</span></span></span><span class="arrow">↗</span></a>
-          <a class="listing" href="competition.html?id=city-cup" data-type="Parliamentary debating"
-            data-mode="In person" data-category="Senior" data-cost="Paid" data-selection="Open registration"
-            data-name="City Schools Parliamentary Cup" data-organiser="City Debating Society" data-format="WSDC"
-            data-location="India" data-participation="Team" data-eligibility="High School" data-deadline="2027-05-18"
-            data-date="2027-06-01"><span class="poster">CC</span><span class="listing-main"><span
-                class="listing-name">City Schools Parliamentary Cup</span><span class="organiser">City Debating
-                Society</span><span class="priority" data-deadline="2027-05-18" data-open="true"></span><span
-                class="location">Bengaluru, India · In person</span></span><span class="listing-extra"><span
-                class="tags"><span class="tag">Bengaluru</span><span class="tag">WSDC</span><span
-                  class="tag">Team</span><span class="tag">Senior</span><span class="tag">Illustrative
-                  mock</span></span></span><span class="arrow">↗</span></a>
-          <div class="empty" id="empty"><strong>No competitions found</strong>Try a different search or clear some
-            filters.</div>
+          <div class="results-top"><div><h2>Upcoming competitions</h2><p>Browse current opportunities and check each organiser’s official details.</p></div><label class="sort">Sort by<select id="sortSelect"><option value="deadline">Deadline</option><option value="date">Competition date</option></select></label></div>
+          <div id="databaseResults" aria-live="polite"><div class="empty" style="display:block">Loading competitions from the sheet…</div></div>
+          <div class="empty" id="empty" hidden><strong>No competitions found</strong>Try a different search or clear some filters.</div>
         </section>
       </div>
     </section>
@@ -1513,19 +1428,8 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
           href="index.html#research">Research</a></nav><span>India · A youth-led intellectual community</span>
     </div>
   </footer>
-  <script>
-    const today = new Date(); today.setHours(0, 0, 0, 0); document.querySelectorAll('.priority[data-deadline]').forEach(b => { const [y, m, d] = b.dataset.deadline.split('-').map(Number); const date = new Date(y, m - 1, d); date.setHours(0, 0, 0, 0); const days = Math.round((date - today) / 86400000); b.textContent = days < 0 ? 'Applications closed' : days === 0 ? 'Last day to apply' : days === 1 ? '1 day left to apply' : days <= 7 ? `${days} days left to apply` : 'Applications open' });
-    const searchInput = document.querySelector('#searchInput');
-    const filters = [...document.querySelectorAll('[data-filter]')];
-    const cards = [...document.querySelectorAll('.listing')];
-    const count = document.querySelector('#filterCount');
-    const empty = document.querySelector('#empty');
-    function update() { const q = searchInput.value.trim().toLowerCase(); let shown = 0; cards.forEach(card => { const text = [card.dataset.name, card.dataset.organiser, card.dataset.format, card.dataset.location, card.textContent].join(' ').toLowerCase(); const matchesText = !q || text.includes(q); const matchesFilters = filters.every(select => !select.value || card.dataset[select.dataset.filter].toLowerCase() === select.value.toLowerCase()); const visible = matchesText && matchesFilters; card.hidden = !visible; if (visible) shown++ }); count.textContent = `${shown} ${shown === 1 ? 'competition' : 'competitions'}`; empty.style.display = shown ? 'none' : 'block' }
-    searchInput.addEventListener('input', update); filters.forEach(select => select.addEventListener('change', update)); document.querySelector('#clearFilters').addEventListener('click', () => { searchInput.value = ''; filters.forEach(select => select.value = ''); update() });
-    document.querySelector('#sortSelect').addEventListener('change', e => { const key = e.target.value === 'date' ? 'date' : 'deadline'; const parent = cards[0].parentElement;[...cards].sort((a, b) => a.dataset[key].localeCompare(b.dataset[key])).forEach(card => parent.insertBefore(card, empty)) });
-    const menu = document.querySelector('.menu'), nav = document.querySelector('.nav'); menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation') });
-    document.querySelector('#filterToggle').addEventListener('click', e => { const open = document.querySelector('#filters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(open)); e.currentTarget.textContent = open ? 'Filters −' : 'Filters +' });
-  </script>
+  <script src="assets/competitions.js"></script>
+  <script src="assets/competition-directory.js"></script>
 </body>
 
 </html>

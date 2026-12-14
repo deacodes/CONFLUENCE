@@ -592,7 +592,11 @@ header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cr
 header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
 @media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
 
+
+.load-state{padding:28px 12px;border-top:1px solid #4a2e2750;color:var(--soil);font-size:13px}.load-state button{margin-left:8px;border:0;background:var(--red);color:var(--cream);padding:8px 12px;cursor:pointer}.mark-image{width:100%;height:100%;object-fit:cover}.mark-letters{font:26px var(--serif)}.item-copy{display:block}.priority{display:inline-flex}.tag.sample{display:none}.tag{display:inline-flex;align-items:center;gap:5px}.tag .ph{font-size:12px}.pill .ph{font-size:16px;vertical-align:-3px;margin-right:5px}.status-pill{position:absolute;left:12px;top:-15px;z-index:2;display:inline-flex;align-items:center;gap:7px;max-width:calc(100% - 36px);padding:7px 11px;border:1px solid currentColor;border-radius:2px 18px 3px 18px;font:9px/1.15 var(--sans);letter-spacing:.04em;text-transform:uppercase}.status-copy{display:grid;gap:3px}.status-count{font-size:8px;text-transform:none;letter-spacing:0}.status-count[hidden]{display:none}.status-pill.open{background:#2f7044;color:#fffdf6;border-color:#2f7044}.status-pill.soon{background:#e7c55a;color:#4d0e12;border-color:#d0ad3e}.status-pill.urgent{background:var(--red);color:var(--cream);border-color:var(--red)}.status-pill.unknown,.status-pill.closed,.status-pill.ended{background:#d5d1c8;color:#514c44;border-color:#b8b2a7}.status-pill.underway{background:#7292b6;color:#231815;border-color:#6384a9}.item{position:relative}.item .priority{margin-top:0}.arrow .ph{font-size:18px}
+
 </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 </head>
 
 <body>
@@ -603,8 +607,8 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                 <h1>find your<em>next opportunity.</em></h1>
                 <p>Discover debate tournaments, speaking championships, and intellectual opportunities for young people
                     in India and around the world.</p>
-                <div class="hero-actions"><a class="pill primary" href="competitions.html">Explore the database →</a><a
-                        class="pill" href="#preview">See featured competitions</a></div>
+                <div class="hero-actions"><a class="pill primary" href="competitions.html"><i class="ph ph-database" aria-hidden="true"></i> Explore the database</a><a
+                        class="pill" href="#preview"><i class="ph ph-trophy" aria-hidden="true"></i> See featured competitions</a></div>
             </div>
         </section>
         <section class="preview wrap" id="preview">
@@ -612,54 +616,10 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                 <div>
                     <h2>Competition database</h2>
                     <p>A few opportunities to get you started. Open any listing to see all its details.</p>
-                </div><span class="preview-count">6 featured</span>
+                </div><span class="preview-count" id="previewCount">Updating from sheet</span>
             </div>
-            <div class="list">
-                <a class="item" href="competition.html?id=confluence-open"><span class="mark">CO</span><span><span
-                            class="item-title">Confluence Open Parliamentary Invitational</span><span
-                            class="item-org">Confluence Society</span><span class="priority" data-deadline="2026-12-12"
-                            data-open="true" aria-live="polite"></span></span><span class="tags"><span
-                            class="tag location">Location · India</span><span class="tag format">Format ·
-                            WSDC</span><span class="tag entry">Entry · Team</span><span class="tag level">Level · High
-                            school</span><span class="tag sample">Illustrative mock</span></span><span
-                        class="arrow">↗</span></a>
-                <a class="item" href="competition.html?id=south-asia-speakers"><span class="mark">SA</span><span><span
-                            class="item-title">South Asia Youth Speakers’ Cup</span><span class="item-org">Youth Oratory
-                            Collective</span><span class="priority" data-deadline="2027-03-25" data-open="true"
-                            aria-live="polite"></span></span><span class="tags"><span class="tag location">Location ·
-                            Online</span><span class="tag format">Type · Speaking</span><span class="tag entry">Entry ·
-                            Individual</span><span class="tag level">Level · Open</span><span
-                            class="tag sample">Illustrative mock</span></span><span class="arrow">↗</span></a>
-                <a class="item" href="competition.html?id=western-schools"><span class="mark">WS</span><span><span
-                            class="item-title">Western Schools Debate Open</span><span class="item-org">Western Debate
-                            Union</span><span class="priority" data-deadline="2027-04-08" data-open="true"
-                            aria-live="polite"></span></span><span class="tags"><span class="tag location">Location ·
-                            Mumbai</span><span class="tag format">Format · BP</span><span class="tag entry">Entry ·
-                            Team</span><span class="tag level">Level · Novice</span><span
-                            class="tag sample">Illustrative mock</span></span><span class="arrow">↗</span></a>
-                <a class="item" href="competition.html?id=young-orators"><span class="mark">YO</span><span><span
-                            class="item-title">Young Orators’ National Challenge</span><span class="item-org">National
-                            Schools Forum</span><span class="priority" data-deadline="2027-04-16" data-open="true"
-                            aria-live="polite"></span></span><span class="tags"><span class="tag location">Location ·
-                            Delhi</span><span class="tag format">Type · Speaking</span><span class="tag entry">Entry ·
-                            Individual</span><span class="tag level">Level · Junior</span><span
-                            class="tag sample">Illustrative mock</span></span><span class="arrow">↗</span></a>
-                <a class="item" href="competition.html?id=asia-parliamentary"><span class="mark">AP</span><span><span
-                            class="item-title">Asia Parliamentary Invitational</span><span class="item-org">Asia Schools
-                            Debate Network</span><span class="priority" data-deadline="2027-05-02" data-open="true"
-                            aria-live="polite"></span></span><span class="tags"><span class="tag location">Location ·
-                            Online</span><span class="tag format">Format · Asian Parliamentary</span><span
-                            class="tag entry">Entry · Team</span><span class="tag level">Level · Open</span><span
-                            class="tag sample">Illustrative mock</span></span><span class="arrow">↗</span></a>
-                <a class="item" href="competition.html?id=city-cup"><span class="mark">CC</span><span><span
-                            class="item-title">City Schools Parliamentary Cup</span><span class="item-org">City Debating
-                            Society</span><span class="priority" data-deadline="2027-05-18" data-open="true"
-                            aria-live="polite"></span></span><span class="tags"><span class="tag location">Location ·
-                            Bengaluru</span><span class="tag format">Format · WSDC</span><span class="tag entry">Entry ·
-                            Team</span><span class="tag level">Level · Senior</span><span
-                            class="tag sample">Illustrative mock</span></span><span class="arrow">↗</span></a>
-            </div>
-            <div class="view-all"><a class="pill" href="competitions.html">View all competitions →</a></div>
+            <div class="list" id="competitionPreview"><div class="load-state" role="status">Loading competitions from the sheet…</div></div>
+            <div class="view-all"><a class="pill" href="competitions.html"><i class="ph ph-arrow-right" aria-hidden="true"></i> View all competitions</a></div>
         </section>
     </main>
     <footer>
@@ -671,9 +631,22 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                     competitions</a></nav><span>India · A youth-led intellectual community</span>
         </div>
     </footer>
+    <script src="assets/competitions.js"></script>
     <script>
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        document.querySelectorAll('.priority[data-deadline]').forEach(badge => { const [y, m, d] = badge.dataset.deadline.split('-').map(Number); const deadline = new Date(y, m - 1, d); deadline.setHours(0, 0, 0, 0); const days = Math.round((deadline - today) / 86400000); if (badge.dataset.open !== 'true' || days < 0) { badge.textContent = 'Applications closed'; badge.classList.add('closed') } else if (days === 0) { badge.textContent = 'Last day to apply' } else if (days === 1) { badge.textContent = '1 day left to apply' } else if (days <= 7) { badge.textContent = `${days} days left to apply` } else { badge.textContent = 'Applications open' } });
+      const preview=document.querySelector('#competitionPreview');
+      const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const tagIcons={location:'ph-map-pin',type:'ph-microphone-stage',format:'ph-scales',entry:'ph-users-three',level:'ph-graduation-cap'};const tag=(kind,label,value)=>value?`<span class="tag ${kind}"><i class="ph ${tagIcons[kind]}" aria-hidden="true"></i><span>${label} · ${esc(value)}</span></span>`:'';
+      function render(rows){
+        document.querySelector('#previewCount').textContent=`Showing ${Math.min(6,rows.length)} of ${rows.length}`;if(!rows.length){preview.innerHTML='<div class="load-state">No competitions are currently listed.</div>';return}
+        preview.innerHTML=rows.slice(0,6).map(c=>{
+          const initials=(c.name.match(/\b[\p{L}\d]/gu)||[]).slice(0,2).join('').toUpperCase()||'CO';
+          const mark=c.logo?`<img class="mark-image" src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy">`:`<span class="mark-letters">${esc(initials)}</span>`;
+          const categories=(c.categories||c.eligibility);
+          return `<a class="item" href="${ConfluenceCompetitions.link(c)}"><span class="mark">${mark}</span><span class="item-copy"><span class="item-title">${esc(c.name)}</span><span class="item-org">${esc(c.organiser||'Organiser not listed')}</span></span><span class="tags">${tag('location','Location',c.location)}${tag('type','Type',c.type)}${tag('format','Format',c.format)}${tag('entry','Entry',c.participation)}${tag('level','Eligibility',categories)}</span><span class="arrow" aria-hidden="true"><i class="ph ph-arrow-square-out"></i></span></a>`;
+        }).join('');
+      }
+      async function refreshPreview(){preview.innerHTML='<div class="load-state" role="status">Loading competitions from the sheet…</div>';try{render(await ConfluenceCompetitions.load())}catch(error){preview.innerHTML='<div class="load-state error" role="alert">Competition data could not be loaded. Check your connection and try again. <button id="retryPreview" type="button">Retry</button></div>';document.querySelector('#retryPreview').addEventListener('click',refreshPreview)}}
+      refreshPreview();setInterval(refreshPreview,300000);
     </script>
 </body>
 
