@@ -720,14 +720,6 @@
             position: relative
         }
 
-        .learnitem:after {
-            content: "↗";
-            position: absolute;
-            right: 4px;
-            color: var(--red);
-            font: 18px var(--sans)
-        }
-
         .aimtitle {
             font: clamp(52px, 8vw, 90px)/.85 var(--serif)
         }
@@ -1041,15 +1033,6 @@
 
         #learn .learnitem:nth-child(odd) {
             transform: translateY(14px)
-        }
-
-        #learn .learnitem:after {
-            content: '↗';
-            position: absolute;
-            right: 4px;
-            bottom: 8px;
-            color: var(--red);
-            font: 15px var(--sans)
         }
 
         #research {
@@ -1663,6 +1646,44 @@
                 width: calc(100vw - 24px)
             }
         }
+
+        .foot {
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) minmax(300px, 1.4fr) minmax(170px, .8fr);
+            align-items: start;
+            gap: 32px
+        }
+
+        .foot-connect {
+            display: grid;
+            gap: 8px;
+            justify-items: start
+        }
+
+        .foot-connect strong {
+            color: var(--red);
+            font: 16px var(--serif);
+            font-weight: 400;
+            margin-bottom: 2px
+        }
+
+        .foot-connect a {
+            color: var(--soil);
+            font-size: 11px;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px
+        }
+
+        @media(max-width:900px) {
+            .foot {grid-template-columns:1fr 1fr;gap:24px}
+            .foot nav {grid-column:1;grid-row:2}
+            .foot-connect {grid-column:2;grid-row:1 / span 2}
+        }
+
+        @media(max-width:760px) {
+            .foot {display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+            .foot-connect {grid-column:auto;grid-row:auto}
+        }
     
 /* Shared Confluence navigation */
 header.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 48px));margin:0 auto}
@@ -1792,22 +1813,21 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
             <div class="wrap">
                 <div class="sectionhead">
                     <h2>confluence initiatives &amp; <span class="calligraphy-word">projects</span></h2>
-                    <p>Confluence initiatives bring people together to learn, investigate, discuss, and create. Explore
-                        what is underway and what the community has built.</p>
+                    <p>Explore Confluence initiatives, from early questions to collaborative projects. Each project
+                        page will outline its purpose, focus, team, current status, and documented outcomes.</p>
                 </div>
                 <div class="cards">
-                    <article class="card"><span class="tag">Ongoing & completed</span>
-                        <h3>Projects with a purpose</h3>
-                        <p>Each initiative will share its objectives, focus, team, current status, and documented
-                            outcomes.</p>
+                    <article class="card"><span class="tag">Explore</span>
+                        <h3>What we’re working on</h3>
+                        <p>See the questions, subjects, and aims guiding each initiative.</p>
                     </article>
-                    <article class="card"><span class="tag">Research & dialogue</span>
-                        <h3>Collaborate across ideas</h3>
-                        <p>Find ways to contribute to research, discussion, and community learning.</p>
+                    <article class="card"><span class="tag">Take part</span>
+                        <h3>Join a project</h3>
+                        <p>Find ways to contribute research, discussion, or project coordination.</p>
                     </article>
-                    <article class="card"><span class="tag">Stay curious</span>
+                    <article class="card"><span class="tag">Suggest</span>
                         <h3>Bring a question</h3>
-                        <p>Ideas start with curiosity. Join a project or propose a question for the community.</p>
+                        <p>Share a topic or project idea for the community to explore together.</p>
                     </article>
                 </div>
             </div>
@@ -1815,7 +1835,7 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
         <section class="section" id="community">
             <div class="wrap">
                 <div class="sectionhead">
-                    <h2>community &amp; <span class="calligraphy-word">collaboration</span></h2>
+                    <h2><span class="calligraphy-word">community</span> &amp; <span class="calligraphy-word">collaboration</span></h2>
                     <p>Meet people who are curious about the world and ready to learn with others. Find ways to
                         contribute, collaborate, and take part in community projects.</p>
                 </div>
@@ -1853,7 +1873,13 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
             </div>
             <nav aria-label="Footer navigation"><a href="opportunities.html">Opportunities</a><a href="#learn">Learn</a><a
                     href="#research">Research</a><a href="#initiatives">Initiatives</a><a href="#about">About</a><a
-                    href="mailto:confluence.society1@gmail.com">Contact</a></nav><span class="tiny">© Confluence</span>
+                    href="mailto:confluence.society1@gmail.com">Contact</a></nav>
+            <div class="foot-connect" aria-label="Connect with Confluence">
+                <strong>Connect</strong>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
+                <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Join the community chat</a>
+                <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+            </div>
         </div>
     </footer>
     <script>const menu = document.querySelector('.menu'), nav = document.querySelector('.nav'); menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation') }); nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') } });</script>
