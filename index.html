@@ -1694,11 +1694,18 @@ header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cr
 header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
 @media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
 
+
+        .community-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;padding-top:18px;border-top:1px solid #4a2e2745}
+        .community-links a{color:var(--red);font:11px/1.4 var(--sans);letter-spacing:.06em;text-decoration:none;text-transform:uppercase;border-bottom:1px solid #4a2e2770;padding:0 0 4px;transition:color .18s ease,border-color .18s ease}
+        .community-links a:hover,.community-links a:focus-visible{color:#2f7044;border-color:#2f7044}
+        @media(max-width:760px){.community-links{gap:12px 20px}.community-links a{font-size:10px}}
+
 </style>
+  <link rel="stylesheet" href="assets/community-links.css">
 </head>
 
 <body>
-    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="index.html#community">Join the community</a></nav></header>
+    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="index.html#community" data-community-popup>Join the community</a></nav></header>
     <main id="home">
         <section class="wrap hero">
             <h1 class="sr-only">Where Ideas Converge</h1><img class="hero-logo" src="assets/confluence-hero.png"
@@ -1854,13 +1861,18 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                         <p>Volunteer, join an initiative, or discover an opportunity to take your next step.</p>
                     </article>
                 </div>
+                <div class="community-links" aria-label="Ways to connect with Confluence">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
+                    <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Join the community chat</a>
+                    <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+                </div>
             </div>
         </section>
         <section class="cta">
             <h2>bring your questions.<br><span class="calligraphy-word">find your people.</span></h2>
             <p>Whether you are preparing for your first debate, looking for your next opportunity, or exploring a
                 question that will not leave you alone, there is room to begin here.</p>
-            <div class="actions"><a class="pill blue" href="mailto:confluence.society1@gmail.com">Join the
+            <div class="actions"><a class="pill blue" href="#community" data-community-popup>Join the
                     community</a><a class="pill" href="opportunities.html"
                     style="border:1px solid #fff8;color:white">Explore opportunities</a></div>
         </section>
@@ -1883,6 +1895,7 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
         </div>
     </footer>
     <script>const menu = document.querySelector('.menu'), nav = document.querySelector('.nav'); menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation') }); nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false') } });</script>
+    <script src="assets/community-links.js"></script>
 </body>
 
 </html>
