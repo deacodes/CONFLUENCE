@@ -1565,8 +1565,9 @@
         .hero-composition {
             position: relative;
             isolation: isolate;
+            container-type: inline-size;
             width: min(1180px, 100%);
-            height: clamp(280px, 34vw, 450px);
+            height: clamp(240px, 38cqw, 450px);
             margin: 12px auto 0;
             overflow: hidden
         }
@@ -1576,7 +1577,7 @@
             left: 0;
             top: 15%;
             color: var(--ink);
-            font: clamp(70px, 10vw, 154px)/.8 var(--serif);
+            font: clamp(54px, 12cqw, 154px)/.8 var(--serif);
             letter-spacing: -.055em;
             animation: hero-where-in 1.1s cubic-bezier(.2,.8,.2,1) .12s both
         }
@@ -1584,14 +1585,14 @@
             right: 1%;
             top: 0;
             color: var(--blue);
-            font: clamp(78px, 13vw, 190px)/.9 var(--script);
+            font: clamp(58px, 15cqw, 190px)/.9 var(--script);
             animation: hero-ideas-in 1.45s cubic-bezier(.16,1,.3,1) .38s both
         }
         .hero-converge {
             left: -.035em;
             bottom: 3%;
             color: var(--red);
-            font: clamp(100px, 15.5vw, 225px)/.76 var(--serif);
+            font: clamp(92px, 19cqw, 225px)/.76 var(--serif);
             letter-spacing: -.07em;
             animation: hero-converge-in 1.55s cubic-bezier(.16,1,.3,1) .68s both
         }
@@ -1615,10 +1616,10 @@
             to {opacity:1;transform:translateY(0)}
         }
         @media(max-width:760px) {
-            .hero-composition {height:clamp(220px,68vw,290px);margin-top:20px}
-            .hero-where {top:18%;font-size:clamp(52px,17vw,86px)}
-            .hero-ideas {top:0;font-size:clamp(58px,19vw,96px)}
-            .hero-converge {left:-.045em;bottom:9%;font-size:clamp(58px,17.5vw,90px);letter-spacing:-.075em}
+            .hero-composition {height:clamp(220px,68cqw,290px);margin-top:20px}
+            .hero-where {top:18%;font-size:clamp(48px,15cqw,86px)}
+            .hero-ideas {top:0;font-size:clamp(54px,17cqw,96px)}
+            .hero-converge {left:-.045em;bottom:9%;font-size:clamp(54px,18cqw,90px);letter-spacing:-.075em}
         }
         @media(prefers-reduced-motion:reduce) {
             .hero-composition span,.hero p,.hero .actions {animation:none;opacity:1;transform:none;filter:none;clip-path:none}
@@ -1680,7 +1681,9 @@ header.topbar .brand{display:block;color:var(--red);font:20px var(--serif);text-
 header.topbar .nav{display:flex;align-items:center;gap:27px}
 header.topbar .nav a{color:var(--ink);text-decoration:none;font:11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cream);border-radius:30px}
+header.topbar .nav a.database-link{padding:10px 14px;background:var(--blue);color:var(--red);border-radius:30px}
 header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
+@media(max-width:1100px){header.topbar .nav{gap:14px}header.topbar .nav a{font-size:10px}header.topbar .nav a.database-link,header.topbar .nav a.join{padding:9px 11px}}
 @media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
 
 
@@ -1688,12 +1691,19 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
         .community-links a{color:var(--red);font:11px/1.4 var(--sans);letter-spacing:.06em;text-decoration:none;text-transform:uppercase;border-bottom:1px solid #4a2e2770;padding:0 0 4px;transition:color .18s ease,border-color .18s ease}
         .community-links a:hover,.community-links a:focus-visible{color:#2f7044;border-color:#2f7044}
         @media(max-width:760px){.community-links{gap:12px 20px}.community-links a{font-size:10px}}
+        #initiatives .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px}
+        #initiatives .card:first-child{grid-row:auto;min-height:unset}
+        #initiatives .card h3{font-size:clamp(24px,3vw,36px)}
+        #initiatives .initiative-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:15px}
+        #initiatives .initiative-links a{color:var(--red);font:10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+        #initiatives .initiative-links a:hover,#initiatives .initiative-links a:focus-visible{color:#2f7044}
+        @media(max-width:760px){#initiatives .cards{display:block}#initiatives .card:first-child{min-height:unset}}
 
 </style>
 </head>
 
 <body>
-    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a></nav></header>
+    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a class="database-link" href="competitions.html">Database</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a></nav></header>
     <main id="home">
         <section class="wrap hero">
             <h1 class="sr-only">Where ideas converge</h1>
@@ -1704,7 +1714,7 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
             </div>
             <p>Connecting young minds through debate, research, learning, and a curiosity about the world we share.</p>
             <div class="actions"><a class="pill red" href="opportunities.html">Explore →</a><a class="pill blue"
-                    href="#about">Learn more →</a></div>
+                    href="connect.html">Learn more →</a></div>
         </section>
         <section class="about scallop" id="about">
             <div class="wrap aboutgrid">
@@ -1816,17 +1826,26 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                         page will outline its purpose, focus, team, current status, and documented outcomes.</p>
                 </div>
                 <div class="cards">
-                    <article class="card"><span class="tag">Explore</span>
-                        <h3>What we’re working on</h3>
-                        <p>See the questions, subjects, and aims guiding each initiative.</p>
+                    <article class="card"><span class="tag">Education</span>
+                        <h3>Teaching underprivileged children</h3>
+                        <p>Teaching and learning support for children with fewer educational opportunities.</p>
                     </article>
-                    <article class="card"><span class="tag">Take part</span>
-                        <h3>Join a project</h3>
-                        <p>Find ways to contribute research, discussion, or project coordination.</p>
+                    <article class="card"><span class="tag">Opportunity directory</span>
+                        <h3>Creating the debate database</h3>
+                        <p>Building a searchable directory of current debate competitions and opportunities.</p>
                     </article>
-                    <article class="card"><span class="tag">Suggest</span>
-                        <h3>Bring a question</h3>
-                        <p>Share a topic or project idea for the community to explore together.</p>
+                    <article class="card"><span class="tag">Interview</span>
+                        <h3>Interview with Rana Gurmeet Singh Sodhi</h3>
+                        <p>A conversation with the politician about public life and his experience in politics.</p>
+                    </article>
+                    <article class="card"><span class="tag">Community</span>
+                        <h3>Social media &amp; community</h3>
+                        <p>Maintaining Confluence’s social platforms and helping its community stay connected.</p>
+                        <div class="initiative-links">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer</a>
+                            <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Community chat</a>
+                            <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        </div>
                     </article>
                 </div>
             </div>

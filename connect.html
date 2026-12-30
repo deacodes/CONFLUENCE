@@ -22,7 +22,7 @@
     .connect-intro{margin:0 0 42px;max-width:850px}
     .connect-intro h1{margin:0;color:var(--red);font:clamp(58px,9vw,118px)/.88 var(--serif);letter-spacing:-.045em}
     .connect-intro p{margin:20px 0 0;color:var(--soil);font-size:15px}
-    .connect-options{display:grid;grid-template-columns:1fr;max-width:980px;border-top:1px solid #4a2e2760}
+    .connect-options{display:grid;grid-template-columns:1fr;width:min(100%,980px);margin-inline:auto;border-top:1px solid #4a2e2760}
     .connect-option{min-height:112px;display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:22px;padding:20px 24px;border-bottom:1px solid #4a2e2760;color:var(--red);text-decoration:none;transition:background-color .2s ease,color .2s ease,padding-left .2s ease}
     .connect-option .number{font:15px var(--serif)}
     .connect-option strong{display:block;font:clamp(25px,3vw,38px)/1 var(--serif)}
@@ -32,8 +32,13 @@
     .connect-option.volunteer small{color:#f5efc6}
     .connect-option.community{background:var(--blue)}
     .connect-option.instagram{background:#f3e8cf}
-    .connect-option:hover,.connect-option:focus-visible{padding-left:34px;background:var(--blue);color:var(--red)}
-    .connect-option:hover small,.connect-option:focus-visible small{color:var(--soil)}
+    .connect-option:hover,.connect-option:focus-visible{padding-left:34px}
+    .connect-option.volunteer:hover,.connect-option.volunteer:focus-visible{background:var(--cream);color:var(--red)}
+    .connect-option.volunteer:hover small,.connect-option.volunteer:focus-visible small{color:var(--soil)}
+    .connect-option.community:hover,.connect-option.community:focus-visible{background:var(--red);color:var(--cream)}
+    .connect-option.community:hover small,.connect-option.community:focus-visible small{color:var(--cream)}
+    .connect-option.instagram:hover,.connect-option.instagram:focus-visible{background:var(--red);color:var(--cream)}
+    .connect-option.instagram:hover small,.connect-option.instagram:focus-visible small{color:var(--cream)}
     a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
     footer{padding:24px 0;color:var(--soil);font-size:11px;border-top:1px solid #4a2e2733}
     footer .foot{display:flex;justify-content:space-between;gap:20px;align-items:center}
@@ -55,14 +60,16 @@
       footer .foot{align-items:flex-start;flex-direction:column}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.connect-option{transition:none}}
-  </style>
+header.topbar .nav a.database-link{padding:10px 14px;background:var(--blue);color:var(--red);border-radius:30px}
+@media(max-width:1100px){header.topbar .nav{gap:14px}header.topbar .nav a{font-size:10px}header.topbar .nav a.database-link,header.topbar .nav a.join{padding:9px 11px}}
+</style>
 </head>
 <body>
   <header class="wrap topbar">
     <a class="brand" href="index.html" aria-label="Confluence home">Confluence</a>
     <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html" aria-current="page">Join the community</a>
+      <a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a class="database-link" href="competitions.html">Database</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html" aria-current="page">Join the community</a>
     </nav>
   </header>
   <main class="wrap">

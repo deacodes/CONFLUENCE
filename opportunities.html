@@ -831,7 +831,9 @@
                 min-width: 58px
             }
         }
-    </style>
+header.topbar .nav a.database-link{padding:10px 14px;background:var(--blue);color:var(--red);border-radius:30px}
+@media(max-width:1100px){header.topbar .nav{gap:14px}header.topbar .nav a{font-size:10px}header.topbar .nav a.database-link,header.topbar .nav a.join{padding:9px 11px}}
+</style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 </head>
 
@@ -839,7 +841,7 @@
     <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button
             class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
         <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a
-                href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a
+                href="opportunities.html">Opportunities</a><a class="database-link" href="competitions.html">Database</a><a href="index.html#learn">Learn</a><a
                 href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a
                 href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a>
         </nav>
