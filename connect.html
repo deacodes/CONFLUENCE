@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efc6">
+  <meta name="description" content="Connect with Confluence: volunteer, join the community chat, or follow along on Instagram.">
+  <title>Join Confluence — Where Ideas Converge</title>
+  <style>
+    :root{--cream:#f5efc6;--red:#4d0e12;--blue:#a5bcd6;--soil:#4a2e27;--ink:#231815;--serif:Giaza,'Bodoni 72',Didot,Georgia,serif;--sans:'Helvetica World','Helvetica Neue',Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--sans)}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    header.topbar{height:74px;display:flex;align-items:center;justify-content:space-between}
+    .brand{color:var(--red);font:20px var(--serif);line-height:1;text-decoration:none}
+    .nav{display:flex;align-items:center;gap:27px}
+    .nav a{color:var(--ink);font:11px/1.2 var(--sans);letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+    .nav a.join{padding:10px 16px;border-radius:30px;background:var(--red);color:var(--cream)}
+    .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
+    main{min-height:calc(100svh - 146px);padding:46px 0 88px}
+    .connect-intro{margin:0 0 42px;max-width:850px}
+    .connect-intro h1{margin:0;color:var(--red);font:clamp(58px,9vw,118px)/.88 var(--serif);letter-spacing:-.045em}
+    .connect-intro p{margin:20px 0 0;color:var(--soil);font-size:15px}
+    .connect-options{display:grid;grid-template-columns:1fr;max-width:980px;border-top:1px solid #4a2e2760}
+    .connect-option{min-height:112px;display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:22px;padding:20px 24px;border-bottom:1px solid #4a2e2760;color:var(--red);text-decoration:none;transition:background-color .2s ease,color .2s ease,padding-left .2s ease}
+    .connect-option .number{font:15px var(--serif)}
+    .connect-option strong{display:block;font:clamp(25px,3vw,38px)/1 var(--serif)}
+    .connect-option small{display:block;margin-top:7px;color:var(--soil);font:11px/1.4 var(--sans);letter-spacing:.04em}
+    .connect-option .action-word{font:10px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+    .connect-option.volunteer{min-height:136px;background:var(--red);color:var(--cream);border-bottom-color:var(--red)}
+    .connect-option.volunteer small{color:#f5efc6}
+    .connect-option.community{background:var(--blue)}
+    .connect-option.instagram{background:#f3e8cf}
+    .connect-option:hover,.connect-option:focus-visible{padding-left:34px;background:var(--blue);color:var(--red)}
+    .connect-option:hover small,.connect-option:focus-visible small{color:var(--soil)}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    footer{padding:24px 0;color:var(--soil);font-size:11px;border-top:1px solid #4a2e2733}
+    footer .foot{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    footer nav{display:flex;gap:18px;flex-wrap:wrap}
+    footer nav a{color:var(--soil);text-decoration:none}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 32px)}
+      header.topbar{height:66px}
+      .menu{display:block}
+      .nav{display:none;position:absolute;z-index:5;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid var(--soil);flex-direction:column;align-items:flex-start;gap:17px}
+      .nav.open{display:flex}
+      main{min-height:calc(100svh - 132px);padding:55px 0 70px}
+      .connect-intro{margin-bottom:32px}
+      .connect-intro h1{font-size:clamp(52px,14vw,78px)}
+      .connect-option{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:20px 12px;min-height:102px}
+      .connect-option.volunteer{min-height:120px}
+      .connect-option .action-word{grid-column:2;margin-top:2px}
+      .connect-option strong{font-size:clamp(24px,7vw,32px)}
+      footer .foot{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.connect-option{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Confluence home">Confluence</a>
+    <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html" aria-current="page">Join the community</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="connect-intro">
+      <h1>Find your people.</h1>
+      <p>Choose how you’d like to connect with Confluence.</p>
+    </section>
+    <nav class="connect-options" aria-label="Ways to connect with Confluence">
+      <a class="connect-option volunteer" href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">
+        <span class="number">01</span><span><strong>Volunteer with Confluence</strong><small>Bring your time and ideas to the community.</small></span><span class="action-word">Open form</span>
+      </a>
+      <a class="connect-option community" href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">
+        <span class="number">02</span><span><strong>Join the community chat</strong><small>Meet other curious minds and join the conversation.</small></span><span class="action-word">Open WhatsApp</span>
+      </a>
+      <a class="connect-option instagram" href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">
+        <span class="number">03</span><span><strong>Follow on Instagram</strong><small>Keep up with Confluence and what’s happening.</small></span><span class="action-word">Visit Instagram</span>
+      </a>
+    </nav>
+  </main>
+  <footer>
+    <div class="wrap foot"><a class="brand" href="index.html">Confluence</a><nav aria-label="Footer navigation"><a href="index.html#about">About</a><a href="index.html#learn">Learn</a><a href="opportunities.html">Opportunities</a></nav><span>Where Ideas Converge.</span></div>
+  </footer>
+  <script>const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.addEventListener('click',event=>{if(event.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});</script>
+</body>
+</html>

@@ -833,7 +833,6 @@
         }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-  <link rel="stylesheet" href="assets/community-links.css">
 </head>
 
 <body>
@@ -842,7 +841,7 @@
         <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a
                 href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a
                 href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a
-                href="index.html#about">About</a><a class="join" href="index.html#community" data-community-popup>Join the community</a>
+                href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a>
         </nav>
     </header>
     <main>
@@ -896,7 +895,6 @@
         async function refreshPreview() { preview.innerHTML = '<div class="load-state" role="status">Loading competitions from the sheet…</div>'; try { render(await ConfluenceCompetitions.load()) } catch (error) { preview.innerHTML = '<div class="load-state error" role="alert">Competition data could not be loaded. Check your connection and try again. <button id="retryPreview" type="button">Retry</button></div>'; document.querySelector('#retryPreview').addEventListener('click', refreshPreview) } }
         refreshPreview(); setInterval(refreshPreview, 300000);
     </script>
-    <script src="assets/community-links.js"></script>
 </body>
 
 </html>
