@@ -1090,6 +1090,11 @@
             border-right: 0
         }
 
+        #research .research-cta {
+            justify-content: flex-start;
+            margin-top: 26px
+        }
+
         #initiatives .cards {
             display: grid;
             grid-template-columns: 1.1fr .9fr;
@@ -1107,10 +1112,7 @@
             grid-row: span 2
         }
 
-        #initiatives .card:first-child h3 {
-            font-size: clamp(40px, 6vw, 68px);
-            margin: 20px 0
-        }
+
 
         #initiatives .card h3 {
             margin: 15px 0 8px
@@ -1572,57 +1574,144 @@
             overflow: hidden
         }
 
-        .hero-composition span {position:absolute;display:block;white-space:nowrap}
+        .hero-composition span {
+            position: absolute;
+            display: block;
+            white-space: nowrap
+        }
+
         .hero-where {
             left: 0;
             top: 15%;
             color: var(--ink);
             font: clamp(54px, 12cqw, 154px)/.8 var(--serif);
             letter-spacing: -.055em;
-            animation: hero-where-in 1.1s cubic-bezier(.2,.8,.2,1) .12s both
+            animation: hero-where-in 1.1s cubic-bezier(.2, .8, .2, 1) .12s both
         }
+
         .hero-ideas {
-            right: 1%;
-            top: 0;
+            left: 40%;
+            top: 8%;
+
             color: var(--blue);
             font: clamp(58px, 15cqw, 190px)/.9 var(--script);
-            animation: hero-ideas-in 1.45s cubic-bezier(.16,1,.3,1) .38s both
+            animation: hero-ideas-in 1.45s cubic-bezier(.16, 1, .3, 1) .38s both
         }
+
         .hero-converge {
             left: -.035em;
-            bottom: 3%;
+            bottom: -10%;
             color: var(--red);
-            font: clamp(92px, 19cqw, 225px)/.76 var(--serif);
+            font-family: var(--serif);
+            font-size: 19vw;
             letter-spacing: -.07em;
-            animation: hero-converge-in 1.55s cubic-bezier(.16,1,.3,1) .68s both
+            animation: hero-converge-in 1.55s cubic-bezier(.16, 1, .3, 1) .68s both
         }
+
         @keyframes hero-where-in {
-            from {opacity:0;transform:translateY(28px);filter:blur(8px)}
-            to {opacity:1;transform:translateY(0);filter:blur(0)}
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+                filter: blur(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0)
+            }
         }
+
         @keyframes hero-ideas-in {
-            from {opacity:0;transform:translate(60px,-12px) rotate(2deg);filter:blur(10px)}
-            to {opacity:1;transform:translate(0,0) rotate(0);filter:blur(0)}
+            from {
+                opacity: 0;
+                transform: translate(60px, -12px) rotate(2deg);
+                filter: blur(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0);
+                filter: blur(0)
+            }
         }
+
         @keyframes hero-converge-in {
-            from {opacity:0;transform:translateY(36px) scaleX(.94);clip-path:inset(0 100% 0 0);filter:blur(4px)}
-            to {opacity:1;transform:translateY(0) scaleX(1);clip-path:inset(0 0 0 0);filter:blur(0)}
+            from {
+                opacity: 0;
+                transform: translateY(36px) scaleX(.94);
+                clip-path: inset(0 100% 0 0);
+                filter: blur(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleX(1);
+                clip-path: inset(0 0 0 0);
+                filter: blur(0)
+            }
         }
-        .hero p,.hero .actions {animation:hero-copy-in .8s cubic-bezier(.16,1,.3,1) both}
-        .hero p {animation-delay:1.15s}
-        .hero .actions {animation-delay:1.35s}
+
+        .hero p,
+        .hero .actions {
+            animation: hero-copy-in .8s cubic-bezier(.16, 1, .3, 1) both
+        }
+
+        .hero p {
+            animation-delay: 1.15s
+        }
+
+        .hero .actions {
+            animation-delay: 1.35s
+        }
+
         @keyframes hero-copy-in {
-            from {opacity:0;transform:translateY(14px)}
-            to {opacity:1;transform:translateY(0)}
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
         }
+
         @media(max-width:760px) {
-            .hero-composition {height:clamp(220px,68cqw,290px);margin-top:20px}
-            .hero-where {top:18%;font-size:clamp(48px,15cqw,86px)}
-            .hero-ideas {top:0;font-size:clamp(54px,17cqw,96px)}
-            .hero-converge {left:-.045em;bottom:9%;font-size:clamp(54px,18cqw,90px);letter-spacing:-.075em}
+            .hero-composition {
+                height: clamp(220px, 68cqw, 290px);
+                margin-top: 20px
+            }
+
+            .hero-where {
+                top: 18%;
+                font-size: clamp(48px, 15cqw, 86px)
+            }
+
+            .hero-ideas {
+                top: 0;
+                font-size: clamp(54px, 17cqw, 96px)
+            }
+
+            .hero-converge {
+                left: -.045em;
+                bottom: 9%;
+                font-size: clamp(54px, 18cqw, 90px);
+                letter-spacing: -.075em
+            }
         }
+
         @media(prefers-reduced-motion:reduce) {
-            .hero-composition span,.hero p,.hero .actions {animation:none;opacity:1;transform:none;filter:none;clip-path:none}
+
+            .hero-composition span,
+            .hero p,
+            .hero .actions {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                filter: none;
+                clip-path: none
+            }
         }
 
         .about:before,
@@ -1665,45 +1754,235 @@
         }
 
         @media(max-width:900px) {
-            .foot {grid-template-columns:1fr 1fr;gap:24px}
-            .foot nav {grid-column:1;grid-row:2}
-            .foot-connect {grid-column:2;grid-row:1 / span 2}
+            .foot {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px
+            }
+
+            .foot nav {
+                grid-column: 1;
+                grid-row: 2
+            }
+
+            .foot-connect {
+                grid-column: 2;
+                grid-row: 1 / span 2
+            }
         }
 
         @media(max-width:760px) {
-            .foot {display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-            .foot-connect {grid-column:auto;grid-row:auto}
+            .foot {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px
+            }
+
+            .foot-connect {
+                grid-column: auto;
+                grid-row: auto
+            }
         }
-    
-/* Shared Confluence navigation */
-header.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 48px));margin:0 auto}
-header.topbar .brand{display:block;color:var(--red);font:20px var(--serif);text-decoration:none;line-height:1}
-header.topbar .nav{display:flex;align-items:center;gap:27px}
-header.topbar .nav a{color:var(--ink);text-decoration:none;font:11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
-header.topbar .nav a.join{padding:10px 16px;background:var(--red);color:var(--cream);border-radius:30px}
-header.topbar .nav a.database-link{padding:10px 14px;background:var(--blue);color:var(--red);border-radius:30px}
-header.topbar .menu{display:none;border:0;background:transparent;color:var(--red);font-size:25px;line-height:1;padding:6px;cursor:pointer}
-@media(max-width:1100px){header.topbar .nav{gap:14px}header.topbar .nav a{font-size:10px}header.topbar .nav a.database-link,header.topbar .nav a.join{padding:9px 11px}}
-@media(max-width:760px){header.topbar{width:calc(100% - 32px);height:66px}header.topbar .menu{display:block}header.topbar .nav{display:none;position:absolute;z-index:20;top:66px;left:0;right:0;padding:20px 24px;background:var(--cream);border-bottom:1px solid #4a2e27;flex-direction:column;align-items:flex-start;gap:17px}header.topbar .nav.open{display:flex}header.topbar .nav a{font-size:11px}}
+
+        /* Shared Confluence navigation */
+        header.topbar {
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto
+        }
+
+        header.topbar .brand {
+            display: block;
+            color: var(--red);
+            font: 20px var(--serif);
+            text-decoration: none;
+            line-height: 1
+        }
+
+        header.topbar .nav {
+            display: flex;
+            align-items: center;
+            gap: 27px
+        }
+
+        header.topbar .nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font: 11px/1.2 var(--sans);
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        header.topbar .nav a.join {
+            padding: 10px 16px;
+            background: var(--red);
+            color: var(--cream);
+            border-radius: 30px
+        }
+
+        header.topbar .nav a.database-link {
+            padding: 10px 14px;
+            background: var(--blue);
+            color: var(--red);
+            border-radius: 30px
+        }
+
+        header.topbar .menu {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--red);
+            font-size: 25px;
+            line-height: 1;
+            padding: 6px;
+            cursor: pointer
+        }
+
+        @media(max-width:1100px) {
+            header.topbar .nav {
+                gap: 14px
+            }
+
+            header.topbar .nav a {
+                font-size: 10px
+            }
+
+            header.topbar .nav a.database-link,
+            header.topbar .nav a.join {
+                padding: 9px 11px
+            }
+        }
+
+        @media(max-width:760px) {
+            header.topbar {
+                width: calc(100% - 32px);
+                height: 66px
+            }
+
+            header.topbar .menu {
+                display: block
+            }
+
+            header.topbar .nav {
+                display: none;
+                position: absolute;
+                z-index: 20;
+                top: 66px;
+                left: 0;
+                right: 0;
+                padding: 20px 24px;
+                background: var(--cream);
+                border-bottom: 1px solid #4a2e27;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px
+            }
+
+            header.topbar .nav.open {
+                display: flex
+            }
+
+            header.topbar .nav a {
+                font-size: 11px
+            }
+        }
 
 
-        .community-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;padding-top:18px;border-top:1px solid #4a2e2745}
-        .community-links a{color:var(--red);font:11px/1.4 var(--sans);letter-spacing:.06em;text-decoration:none;text-transform:uppercase;border-bottom:1px solid #4a2e2770;padding:0 0 4px;transition:color .18s ease,border-color .18s ease}
-        .community-links a:hover,.community-links a:focus-visible{color:#2f7044;border-color:#2f7044}
-        @media(max-width:760px){.community-links{gap:12px 20px}.community-links a{font-size:10px}}
-        #initiatives .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px}
-        #initiatives .card:first-child{grid-row:auto;min-height:unset}
-        #initiatives .card h3{font-size:clamp(24px,3vw,36px)}
-        #initiatives .initiative-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:15px}
-        #initiatives .initiative-links a{color:var(--red);font:10px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
-        #initiatives .initiative-links a:hover,#initiatives .initiative-links a:focus-visible{color:#2f7044}
-        @media(max-width:760px){#initiatives .cards{display:block}#initiatives .card:first-child{min-height:unset}}
+        .community-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 26px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #4a2e2745
+        }
 
-</style>
+        .community-links a {
+            color: var(--red);
+            font: 11px/1.4 var(--sans);
+            letter-spacing: .06em;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-bottom: 1px solid #4a2e2770;
+            padding: 0 0 4px;
+            transition: color .18s ease, border-color .18s ease
+        }
+
+        .community-links a:hover,
+        .community-links a:focus-visible {
+            color: #2f7044;
+            border-color: #2f7044
+        }
+
+        @media(max-width:760px) {
+            .community-links {
+                gap: 12px 20px
+            }
+
+            .community-links a {
+                font-size: 10px
+            }
+        }
+
+        #initiatives .cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 38px
+        }
+
+        #initiatives .card:first-child {
+            grid-row: auto;
+            min-height: unset
+        }
+
+        #initiatives .card h3 {
+            font-size: clamp(24px, 3vw, 36px)
+        }
+
+        #initiatives .initiative-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-top: 15px
+        }
+
+        #initiatives .initiative-links a {
+            color: var(--red);
+            font: 10px/1.4 var(--sans);
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+        #initiatives .initiative-links a:hover,
+        #initiatives .initiative-links a:focus-visible {
+            color: #2f7044
+        }
+
+        @media(max-width:760px) {
+            #initiatives .cards {
+                display: block
+            }
+
+            #initiatives .card:first-child {
+                min-height: unset
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="opportunities.html">Opportunities</a><a class="database-link" href="competitions.html">Database</a><a href="index.html#learn">Learn</a><a href="index.html#research">Research</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a></nav></header>
+    <header class="wrap topbar"><a class="brand" href="index.html" aria-label="Confluence home">Confluence</a><button
+            class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a
+                href="opportunities.html">Opportunities</a><a href="index.html#learn">Learn</a><a
+                href="research.html">Research</a><a href="index.html#initiatives">Initiatives</a><a
+                href="index.html#about">About</a><a class="join" href="connect.html">Join the community</a><a
+                class="database-link" href="competitions.html">Database</a></nav>
+    </header>
     <main id="home">
         <section class="wrap hero">
             <h1 class="sr-only">Where ideas converge</h1>
@@ -1816,6 +2095,8 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                         <p>Interviews and thoughtful discussions with contributors, students, and subject experts.</p>
                     </article>
                 </div>
+                <div class="actions research-cta"><a class="pill red" href="research.html">Explore research &amp;
+                        publications →</a></div>
             </div>
         </section>
         <section class="blueband scallop" id="initiatives">
@@ -1842,9 +2123,12 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                         <h3>Social media &amp; community</h3>
                         <p>Maintaining Confluence’s social platforms and helping its community stay connected.</p>
                         <div class="initiative-links">
-                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer</a>
-                            <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Community chat</a>
-                            <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he"
+                                target="_blank" rel="noopener noreferrer">Volunteer</a>
+                            <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank"
+                                rel="noopener noreferrer">Community chat</a>
+                            <a href="https://www.instagram.com/confluence.society/" target="_blank"
+                                rel="noopener noreferrer">Instagram</a>
                         </div>
                     </article>
                 </div>
@@ -1873,9 +2157,12 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                     </article>
                 </div>
                 <div class="community-links" aria-label="Ways to connect with Confluence">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
-                    <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Join the community chat</a>
-                    <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he"
+                        target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
+                    <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank"
+                        rel="noopener noreferrer">Join the community chat</a>
+                    <a href="https://www.instagram.com/confluence.society/" target="_blank"
+                        rel="noopener noreferrer">Follow on Instagram</a>
                 </div>
             </div>
         </section>
@@ -1894,14 +2181,17 @@ header.topbar .menu{display:none;border:0;background:transparent;color:var(--red
                 <div class="tagline">Where Ideas Converge.</div>
                 <div class="tiny">India · A youth-led intellectual community</div>
             </div>
-            <nav aria-label="Footer navigation"><a href="opportunities.html">Opportunities</a><a href="#learn">Learn</a><a
-                    href="#research">Research</a><a href="#initiatives">Initiatives</a><a href="#about">About</a><a
-                    href="mailto:confluence.society1@gmail.com">Contact</a></nav>
+            <nav aria-label="Footer navigation"><a href="opportunities.html">Opportunities</a><a
+                    href="#learn">Learn</a><a href="#research">Research</a><a href="#initiatives">Initiatives</a><a
+                    href="#about">About</a><a href="mailto:confluence.society1@gmail.com">Contact</a></nav>
             <div class="foot-connect" aria-label="Connect with Confluence">
                 <strong>Connect</strong>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he" target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
-                <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank" rel="noopener noreferrer">Join the community chat</a>
-                <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfaSUq4_Lh7QuROzlxcZIDcEM2YG_56jb2qLpFfSZQgP0Rg3Q/viewform?usp=he"
+                    target="_blank" rel="noopener noreferrer">Volunteer with Confluence</a>
+                <a href="https://chat.whatsapp.com/IBjrT0ifvZmFuFhdu8WW2w!" target="_blank"
+                    rel="noopener noreferrer">Join the community chat</a>
+                <a href="https://www.instagram.com/confluence.society/" target="_blank" rel="noopener noreferrer">Follow
+                    on Instagram</a>
             </div>
         </div>
     </footer>

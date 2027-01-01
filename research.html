@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efc6">
+  <meta name="description"
+    content="Explore research and publications from Confluence, including student-led analysis and perspectives.">
+  <title>Research &amp; Publications — Confluence</title>
+  <style>
+    :root {
+      --cream: #f5efc6;
+      --red: #4d0e12;
+      --blue: #a5bcd6;
+      --soil: #4a2e27;
+      --ink: #231815;
+      --serif: Giaza, 'Bodoni 72', Didot, Georgia, serif;
+      --sans: 'Helvetica World', 'Helvetica Neue', Arial, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.55 var(--sans)
+    }
+
+    a {
+      color: inherit
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 48px));
+      margin: auto
+    }
+
+    header.topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      color: var(--red);
+      font: 20px var(--serif);
+      line-height: 1;
+      text-decoration: none
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 27px
+    }
+
+    .nav a {
+      color: var(--ink);
+      font: 11px/1.2 var(--sans);
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase
+    }
+
+    .nav a.join {
+      padding: 10px 16px;
+      border-radius: 30px;
+      background: var(--red);
+      color: var(--cream)
+    }
+
+    .nav a.database-link {
+      padding: 10px 14px;
+      border-radius: 30px;
+      background: var(--blue);
+      color: var(--red)
+    }
+
+    .menu {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--red);
+      font-size: 25px;
+      line-height: 1;
+      padding: 6px;
+      cursor: pointer
+    }
+
+    main {
+      padding: 56px 0 84px
+    }
+
+    .intro {
+      max-width: 860px;
+      margin-bottom: 42px
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--soil);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--red);
+      font: clamp(52px, 8vw, 100px)/.92 var(--serif);
+      letter-spacing: -.035em
+    }
+
+    .intro p {
+      max-width: 690px;
+      margin: 22px 0 0;
+      color: var(--soil);
+      font-size: 15px
+    }
+
+    .publication {
+      border-top: 1px solid #4a2e2760
+    }
+
+    .publication-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0
+    }
+
+    .publication-label {
+      color: var(--soil);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .publication h2 {
+      margin: 5px 0 0;
+      color: var(--red);
+      font: clamp(30px, 4vw, 46px)/1 var(--serif)
+    }
+
+    .pdf-link {
+      flex: none;
+      padding: 11px 17px;
+      border-radius: 30px;
+      background: var(--red);
+      color: var(--cream);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase
+    }
+
+    .pdf-preview {
+      display: block;
+      width: 100%;
+      height: min(78vh, 900px);
+      min-height: 540px;
+      border: 0;
+      background: #fffaf0
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #4a2e2733;
+      color: var(--soil);
+      font-size: 11px
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px
+    }
+
+    footer nav a {
+      text-decoration: none
+    }
+
+    @media(max-width:1100px) {
+      .nav {
+        gap: 14px
+      }
+
+      .nav a {
+        font-size: 10px
+      }
+
+      .nav a.database-link,
+      .nav a.join {
+        padding: 9px 11px
+      }
+    }
+
+    @media(max-width:760px) {
+      .wrap {
+        width: calc(100% - 32px)
+      }
+
+      header.topbar {
+        height: 66px
+      }
+
+      .menu {
+        display: block
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        z-index: 5;
+        top: 66px;
+        left: 0;
+        right: 0;
+        padding: 20px 24px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--soil);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px
+      }
+
+      .nav.open {
+        display: flex
+      }
+
+      main {
+        padding: 46px 0 64px
+      }
+
+      .intro {
+        margin-bottom: 30px
+      }
+
+      .publication-head {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .pdf-preview {
+        height: 70vh;
+        min-height: 420px
+      }
+
+      .foot {
+        align-items: flex-start;
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="Confluence home">Confluence</a>
+    <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="index.html#learn">Learn</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="index.html#initiatives">Initiatives</a>
+      <a href="index.html#about">About</a>
+      <a class="join" href="connect.html">Join the community</a>
+      <a class="database-link" href="competitions.html">Database</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <span class="eyebrow">Read &amp; consider</span>
+      <h1>Research &amp; Publications</h1>
+      <p>Explore research, analysis, and perspectives from the Confluence community. This collection shares work that
+        investigates important questions, explains its evidence, and gives readers a way to follow the sources.</p>
+    </section>
+    <section class="publication" aria-labelledby="publication-title">
+      <div class="publication-head">
+        <div>
+          <span class="publication-label">Featured publication · 8 pages</span>
+          <h2 id="publication-title">Motion Analysis</h2>
+        </div>
+        <a class="pdf-link" href="Motion%20Analysis%20-%20Google%20Docs.pdf" target="_blank"
+          rel="noopener noreferrer">Open PDF</a>
+      </div>
+      <iframe class="pdf-preview" src="Motion%20Analysis%20-%20Google%20Docs.pdf" loading="lazy"
+        title="Preview of the Motion Analysis publication">
+        <p>Your browser does not support embedded PDF previews. <a
+            href="Motion%20Analysis%20-%20Google%20Docs.pdf">Open the PDF</a>.</p>
+      </iframe>
+    </section>
+    <section class="publication" aria-labelledby="publication-title-wsdc">
+      <div class="publication-head">
+        <div>
+          <span class="publication-label">Official handbook</span>
+          <h2 id="publication-title-wsdc">Kenya WSDC official handbook</h2>
+        </div>
+        <a class="pdf-link" href="WSDC%202026%20Manual.pdf" target="_blank"
+          rel="noopener noreferrer">Open PDF</a>
+      </div>
+      <iframe class="pdf-preview" src="WSDC%202026%20Manual.pdf" loading="lazy"
+        title="Preview of the Kenya WSDC official handbook">
+        <p>Your browser does not support embedded PDF previews. <a href="WSDC%202026%20Manual.pdf">Open the PDF</a>.</p>
+      </iframe>
+    </section>
+    <section class="publication" aria-labelledby="publication-title-cambridge">
+      <div class="publication-head">
+        <div>
+          <span class="publication-label">Official guide</span>
+          <h2 id="publication-title-cambridge">The Cambridge Union's official guide to BP debating</h2>
+        </div>
+        <a class="pdf-link" href="BP%20Format%20and%20Basic%20Argumentation.pdf" target="_blank"
+          rel="noopener noreferrer">Open PDF</a>
+      </div>
+      <iframe class="pdf-preview" src="BP%20Format%20and%20Basic%20Argumentation.pdf" loading="lazy"
+        title="Preview of The Cambridge Union's official guide to BP debating">
+        <p>Your browser does not support embedded PDF previews. <a
+            href="BP%20Format%20and%20Basic%20Argumentation.pdf">Open the PDF</a>.</p>
+      </iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="index.html">Confluence</a>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#learn">Learn</a>
+        <a href="research.html">Research</a>
+        <a href="opportunities.html">Opportunities</a>
+      </nav>
+      <span>India · A youth-led intellectual community</span>
+    </div>
+  </footer>
+  <script>
+    const menu = document.querySelector('.menu');
+    const nav = document.querySelector('.nav');
+    menu.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+
+</html>
